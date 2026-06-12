@@ -2,6 +2,8 @@
 
 A sleek, Spotify-inspired dark-theme music player that runs entirely in your browser. Add your own MP3 files and they'll be saved locally using IndexedDB — so your playlist persists even after closing the tab. No server, no account, no uploads to the cloud.
 
+## Live Demo >> [tracksflow.netlify.app](https://tracksflow.netlify.app/)
+
 ## Features
 
 - **Persistent playlist** — songs are stored in IndexedDB and survive page refreshes

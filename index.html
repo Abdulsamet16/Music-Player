@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Müzik Çalar</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SOL PANEL ── -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>Çalma Listesi</h2>
+      <div class="btn-row">
+        <label class="upload-btn" for="file-input">
+          <i class="ti ti-music-plus"></i> MP3 Ekle
+        </label>
+        <button class="clear-btn" id="btn-clear" title="Tüm şarkıları sil">
+          <i class="ti ti-trash"></i> Temizle
+        </button>
+      </div>
+      <input type="file" id="file-input" accept="audio/*" multiple />
+      <div class="status-row">
+        <div class="db-dot busy" id="db-dot"></div>
+        <span id="status-text">Veritabanı açılıyor…</span>
+      </div>
+    </div>
+    <ul class="playlist" id="playlist">
+      <li class="empty-hint" id="empty-hint">
+        <i class="ti ti-database"></i>
+        <span>Şarkılar tarayıcıya kaydedilir.<br>Sayfayı kapatsan bile silinmez.</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- ── ANA ALAN ── -->
+  <main class="main">
+    <div class="bg-blur" id="bg-blur"></div>
+    <div class="card">
+
+      <div class="cover-wrap">
+        <div class="cover-placeholder" id="cover-ph">
+          <i class="ti ti-music" aria-hidden="true"></i>
+        </div>
+        <img class="cover-art" id="cover-art" src="" alt="" />
+      </div>
+
+      <div class="song-info">
+        <p class="song-title"  id="song-title">Şarkı seç</p>
+        <p class="song-artist" id="song-artist">MP3 ekleyerek başla</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" id="progress-track" tabindex="0" role="slider"
+             aria-label="Oynatma konumu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="time-row">
+          <span id="time-cur">0:00</span>
+          <span id="time-tot">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="btn-prev" aria-label="Önceki" disabled>
+          <i class="ti ti-player-skip-back"></i>
+        </button>
+        <button class="btn btn-play" id="btn-play" aria-label="Oynat" disabled>
+          <i class="ti ti-player-play"></i>
+        </button>
+        <button class="btn" id="btn-next" aria-label="Sonraki" disabled>
+          <i class="ti ti-player-skip-forward"></i>
+        </button>
+      </div>
+
+      <div class="vol-row">
+        <i class="ti ti-volume vol-icon" id="vol-icon" aria-hidden="true"></i>
+        <input type="range" id="vol-slider" min="0" max="100" step="1" value="80" aria-label="Ses seviyesi" />
+        <span class="vol-label" id="vol-label">80%</span>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<audio id="audio"></audio>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
